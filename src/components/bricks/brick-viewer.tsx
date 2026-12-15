@@ -238,7 +238,9 @@ export function BrickViewer({ build, step, height = 540, autoRotate = false, sce
 
   }, [build, step]);
 
-  return <div ref={host} className="bb-viewer" style={{ minHeight: height, background: SCENE_STYLE[scene].sky }} />;
+  // Up to `height`, but never taller than a laptop window leaves room for (header, stats and composer).
+  const minHeight = `max(320px, min(${height}px, calc(100vh - 230px)))`;
+  return <div ref={host} className="bb-viewer" style={{ minHeight, background: SCENE_STYLE[scene].sky }} />;
 }
 
 function countVisibleStuds(b: { x: number; y: number; z: number; w: number; d: number }, filled: Set<string>) {

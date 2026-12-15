@@ -200,3 +200,6 @@
 @media (max-width: 520px) { .bb-panel .bb-inv__grid { grid-template-columns: 1fr; } }
 @keyframes bb-slide { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes bb-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* In the collapsed sidebar there's only room for the logo. */
+.openui-agent-sidebar-header--collapsed .bb-brand { display: none; }
