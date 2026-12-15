@@ -1,0 +1,202 @@
+.bb-model {
+  --bb-border: rgba(127, 127, 127, 0.22);
+  --bb-soft: rgba(127, 127, 127, 0.07);
+  --bb-accent: #f5a524;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  outline: none;
+}
+.bb-model--empty {
+  padding: 40px;
+  text-align: center;
+  border: 1px dashed var(--bb-border, rgba(127, 127, 127, 0.3));
+  border-radius: 16px;
+  opacity: 0.75;
+}
+.bb-model__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.bb-chip {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bb-soft);
+  border: 1px solid var(--bb-border);
+  white-space: nowrap;
+}
+.bb-chip--easy { background: rgba(58, 166, 85, 0.15); border-color: rgba(58, 166, 85, 0.35); }
+.bb-chip--medium { background: rgba(31, 155, 181, 0.15); border-color: rgba(31, 155, 181, 0.35); }
+.bb-chip--hard { background: rgba(240, 138, 36, 0.16); border-color: rgba(240, 138, 36, 0.4); }
+.bb-chip--expert { background: rgba(214, 58, 58, 0.15); border-color: rgba(214, 58, 58, 0.4); }
+
+.bb-tabs { margin-left: auto; display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--bb-soft); }
+.bb-tabs button {
+  font: inherit; font-size: 13px; color: inherit; border: 0; background: transparent;
+  padding: 5px 14px; border-radius: 999px; cursor: pointer; opacity: 0.7;
+}
+.bb-tabs button[aria-selected="true"] { background: rgba(255, 255, 255, 0.9); color: #111; opacity: 1; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+
+.bb-model__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr);
+  gap: 14px;
+}
+@media (max-width: 760px) { .bb-model__body { grid-template-columns: 1fr; } }
+
+.bb-model__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--bb-border);
+}
+.bb-viewer { width: 100%; flex: 1; cursor: grab; }
+.bb-viewer:active { cursor: grabbing; }
+.bb-model__hint {
+  position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: #4b5563;
+  background: rgba(255, 255, 255, 0.75); padding: 2px 8px; border-radius: 999px; pointer-events: none;
+}
+
+.bb-model__panel {
+  display: flex; flex-direction: column; gap: 10px;
+  border: 1px solid var(--bb-border); border-radius: 16px; padding: 14px;
+  background: var(--bb-soft);
+}
+.bb-step__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.bb-step__num { font-size: 22px; font-weight: 750; letter-spacing: -0.01em; }
+.bb-step__num span { font-size: 14px; font-weight: 500; opacity: 0.55; }
+.bb-step__layer { font-size: 12px; opacity: 0.6; }
+.bb-step__label { font-size: 12px; font-weight: 600; opacity: 0.7; }
+.bb-progress { height: 6px; border-radius: 99px; background: var(--bb-border); overflow: hidden; }
+.bb-progress div { height: 100%; background: var(--bb-accent); transition: width 0.2s; }
+.bb-overview { font-size: 13px; line-height: 1.5; opacity: 0.8; }
+.bb-warning { font-size: 12px; color: #b45309; }
+
+.bb-nav { display: flex; gap: 8px; }
+.bb-nav button, .bb-partslist__head button {
+  font: inherit; font-size: 14px; color: inherit; cursor: pointer;
+  padding: 8px 14px; border-radius: 10px; border: 1px solid var(--bb-border); background: transparent;
+}
+.bb-nav button:disabled { opacity: 0.4; cursor: default; }
+.bb-nav .bb-primary { flex: 1; background: #1f2937; color: #fff; border-color: #1f2937; font-weight: 600; }
+.bb-slider { width: 100%; accent-color: var(--bb-accent); }
+.bb-link { font: inherit; font-size: 12px; color: inherit; opacity: 0.65; background: none; border: 0; cursor: pointer; text-decoration: underline; align-self: flex-start; padding: 0; }
+
+.bb-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.bb-parts--step { grid-template-columns: 1fr; max-height: 300px; overflow-y: auto; }
+.bb-part {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 12px; border: 1px solid var(--bb-border); background: rgba(255, 255, 255, 0.55);
+}
+.bb-part__icon { width: 76px; display: flex; justify-content: center; flex-shrink: 0; }
+.bb-part__text { display: flex; flex-direction: column; line-height: 1.25; }
+.bb-part__count { font-size: 16px; font-weight: 750; }
+.bb-part__name { font-size: 13px; }
+.bb-part__color { font-size: 11px; opacity: 0.6; text-transform: capitalize; }
+
+.bb-partslist { display: flex; flex-direction: column; gap: 10px; }
+.bb-partslist__head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; opacity: 0.85; }
+
+.bb-brand { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; }
+
+/* ------------------------------ My bricks ------------------------------ */
+.bb-chip--fit { cursor: pointer; font: inherit; font-size: 12px; color: inherit; }
+.bb-chip i, .bb-fit__swaps i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; }
+.bb-part__note { font-size: 10px; color: #b45309; text-transform: uppercase; letter-spacing: 0.04em; }
+.bb-fit { display: flex; flex-direction: column; gap: 16px; }
+.bb-fit__summary { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; border: 1px solid rgba(127,127,127,0.22); background: rgba(127,127,127,0.07); }
+.bb-fit__big { font-size: 20px; font-weight: 750; }
+.bb-progress--lg { height: 10px; }
+.bb-fit__toggles { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+.bb-fit__toggles label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.bb-fit__toggles input { accent-color: #f5a524; width: 16px; height: 16px; }
+.bb-fit__swaps { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; }
+.bb-fit__edit summary { cursor: pointer; font-size: 13px; font-weight: 600; opacity: 0.8; margin-bottom: 10px; }
+
+.bb-inv { display: flex; flex-direction: column; gap: 14px; width: 100%; padding: 16px; border-radius: 16px; border: 1px solid rgba(127,127,127,0.22); background: rgba(127,127,127,0.05); }
+.bb-inv--loading { opacity: 0.6; font-size: 13px; }
+.bb-inv__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.bb-inv__title { font-size: 18px; font-weight: 750; }
+.bb-inv__sub { font-size: 12px; opacity: 0.65; }
+.bb-inv__add { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.bb-inv__add label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-weight: 600; opacity: 0.9; }
+.bb-inv__add label > span { opacity: 0.7; }
+.bb-inv__add select, .bb-inv__add input {
+  font: inherit; font-size: 14px; color: inherit; padding: 7px 10px; border-radius: 10px;
+  border: 1px solid rgba(127,127,127,0.35); background: rgba(255,255,255,0.85); min-width: 84px;
+}
+.bb-inv__add input { width: 84px; }
+.bb-inv__colorrow { display: flex; align-items: center; gap: 6px; }
+.bb-inv__colorrow i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.2); }
+.bb-inv__colorrow select { min-width: 130px; text-transform: capitalize; }
+.bb-inv__preview { height: 36px; display: flex; align-items: center; padding: 0 4px; }
+.bb-primary-sm { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 10px; border: 0; background: #1f2937; color: #fff; cursor: pointer; }
+.bb-primary-sm:disabled { opacity: 0.4; cursor: default; }
+.bb-ghost { font: inherit; font-size: 12px; color: inherit; background: none; border: 1px solid rgba(127,127,127,0.3); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.bb-inv__quick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; }
+.bb-inv__quick > span { opacity: 0.65; margin-right: 2px; }
+.bb-pill { font: inherit; font-size: 12px; color: inherit; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(127,127,127,0.3); background: rgba(255,255,255,0.6); cursor: pointer; }
+.bb-pill:hover { background: rgba(245,165,36,0.14); border-color: #f5a524; }
+.bb-inv__paste { display: flex; flex-direction: column; gap: 8px; }
+.bb-inv__paste textarea { font: inherit; font-size: 13px; color: inherit; padding: 10px; border-radius: 10px; border: 1px solid rgba(127,127,127,0.35); background: rgba(255,255,255,0.85); resize: vertical; }
+.bb-inv__pasterow { display: flex; gap: 10px; align-items: center; }
+.bb-inv__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
+.bb-inv__grid--compact { max-height: 260px; }
+.bb-inv__item { padding: 6px 8px; }
+.bb-inv__item .bb-part__text { flex: 1; }
+.bb-inv__empty { font-size: 13px; opacity: 0.6; padding: 14px; text-align: center; border: 1px dashed rgba(127,127,127,0.3); border-radius: 12px; }
+.bb-stepper { display: inline-flex; align-items: center; border: 1px solid rgba(127,127,127,0.3); border-radius: 999px; overflow: hidden; }
+.bb-stepper button { font: inherit; width: 26px; height: 26px; border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 15px; }
+.bb-stepper button:hover { background: rgba(127,127,127,0.12); }
+.bb-stepper input { width: 34px; text-align: center; border: 0; background: transparent; font: inherit; font-size: 13px; color: inherit; }
+
+/* ------------------------------ Scenes ------------------------------ */
+.bb-scene {
+  position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; color: #374151; background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(6px);
+  padding: 3px 4px 3px 10px; border-radius: 999px; box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+.bb-scene span { opacity: 0.7; font-weight: 600; }
+.bb-scene select { font: inherit; font-size: 12px; color: #111827; border: 0; background: transparent; padding: 2px 4px; cursor: pointer; }
+
+/* --------------------------- My bricks button + panel --------------------------- */
+.bb-mybricks-btn {
+  display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 600;
+  color: inherit; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(245, 165, 36, 0.55); background: rgba(245, 165, 36, 0.12);
+  transition: background 0.15s, transform 0.15s; white-space: nowrap;
+}
+.bb-mybricks-btn:hover { background: rgba(245, 165, 36, 0.22); transform: translateY(-1px); }
+.bb-mybricks-btn--compact { padding: 5px 9px; }
+.openui-agent-sidebar-footer .bb-mybricks-btn, [class*="sidebar"] .bb-mybricks-btn { width: 100%; justify-content: center; margin-bottom: 8px; }
+.bb-mybricks-btn__count { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: #f5a524; color: #1f2937; }
+.bb-mybricks-btn__new {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; padding: 1px 6px; border-radius: 999px;
+  background: #e0344f; color: #fff; animation: bb-pulse 1.6s ease-in-out infinite;
+}
+@keyframes bb-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.bb-chip--invite { background: rgba(245, 165, 36, 0.14); border-color: rgba(245, 165, 36, 0.5); }
+
+.bb-panel { position: fixed; inset: 0; z-index: 1000; display: flex; justify-content: flex-end; }
+.bb-panel__scrim { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.35); animation: bb-fade 0.2s ease; }
+.bb-panel__sheet {
+  position: relative; width: min(560px, 100vw); height: 100%; overflow-y: auto; padding: 20px;
+  display: flex; flex-direction: column; gap: 14px; background: #fff; color: #111827;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18); animation: bb-slide 0.22s ease;
+}
+.bb-panel__top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.bb-panel__title { font-size: 20px; font-weight: 750; }
+.bb-panel__sub { font-size: 13px; opacity: 0.7; margin-top: 4px; line-height: 1.45; }
+.bb-panel__close { font: inherit; font-size: 24px; line-height: 1; color: inherit; background: none; border: 0; cursor: pointer; opacity: 0.6; padding: 2px 6px; }
+.bb-panel__close:hover { opacity: 1; }
+.bb-panel .bb-inv { border: 0; padding: 0; background: transparent; }
+.bb-panel .bb-inv__grid { grid-template-columns: 1fr 1fr; max-height: none; }
+@media (max-width: 520px) { .bb-panel .bb-inv__grid { grid-template-columns: 1fr; } }
+@keyframes bb-slide { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bb-fade { from { opacity: 0; } to { opacity: 1; } }
